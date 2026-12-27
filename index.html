@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#2e7d32"><title>WA Lawn Care | Lawn Care &amp; Sprinkler Repair in Bakersfield, CA</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#2e7d32"><title>WA Lawn Care | Lawn Care &amp; Sprinkler Repair in Bakersfield, CA</title>
 <meta name="description" content="WA Lawn Care in Bakersfield, CA: landscape maintenance, weed control, sprinkler installation and irrigation repair. We turn neglected yards into presentable ones. Call (661) 404-2698.">
 <link rel="canonical" href="https://walawncare.com/">
 <meta property="og:title" content="WA Lawn Care | Bakersfield, CA">
@@ -106,10 +106,20 @@ section { padding-block: clamp(40px, 6vw, 72px); border-top: 1px solid var(--rul
 .vid { display: block; width: 100%; max-width: 420px; max-height: 70vh; aspect-ratio: 3 / 4; object-fit: cover; background: #000; border-radius: 3px; margin-inline: auto; }
 
 /* photo wall */
-.wall { columns: 3 240px; column-gap: 14px; }
-.shot { display: block; width: 100%; margin: 0 0 14px; padding: 0; border: 0; background: var(--surface); cursor: zoom-in; border-radius: 3px; overflow: hidden; break-inside: avoid; }
-.shot img { display: block; width: 100%; height: auto; transition: transform .25s ease; }
-.shot:hover img { transform: scale(1.03); }
+.wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 14px; }
+.shot { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: transparent; color: var(--fg); cursor: zoom-in; text-align: left; }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 3px; background: var(--surface); }
+.shot:hover img { filter: brightness(1.05); }
+.cap { display: block; margin-top: 9px; font: 500 15px/1.35 var(--body); }
+
+/* steps */
+#how h2 { font-size: clamp(26px, 3.4vw, 36px); }
+.steps { list-style: none; counter-reset: s; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 40px; }
+.steps li { counter-increment: s; border-top: 2px solid var(--fg); padding-top: 16px; }
+.steps li::before { content: counter(s); font: 600 30px/1 var(--display); color: var(--green); }
+.steps h3 { font-size: 21px; margin: 10px 0 8px; }
+.steps p { color: var(--muted); }
+
 dialog { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; }
 dialog::backdrop { background: rgba(5, 12, 24, 0.86); }
 dialog img { display: block; max-width: 96vw; max-height: 92vh; width: auto; height: auto; border-radius: 3px; }
@@ -130,18 +140,44 @@ dialog button { position: absolute; top: 10px; right: 10px; font: 600 14px/1 var
 .card .btn { background: #fff; color: #101a12; }
 .card .btn.ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.5); }
 .card .row { display: flex; gap: 10px; flex-wrap: wrap; }
+.band .phone { margin-top: 28px; }
+.band .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.band .row .btn { background: #fff; color: #101a12; }
+.band .row .btn.ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.5); }
+.band .facts { margin-top: 26px; line-height: 1.8; }
+.card h3 { font-size: 22px; }
+.card label { display: grid; gap: 7px; font: 500 15px/1.3 var(--body); }
+.card input, .card select, .card textarea { width: 100%; font: 400 17px/1.4 var(--body); color: #101a12; background: #fff; border: 1px solid #fff; border-radius: 3px; padding: 12px; min-height: 48px; }
+.card textarea { resize: vertical; }
+.card :focus-visible { outline-color: #86d05a; }
+.card .btn[type="submit"] { background: #86d05a; color: #0a1a06; justify-content: center; }
+.band .hint { margin: 0; font-size: 14px; }
+.band .hint:empty { display: none; }
+.toptel { font: 600 16px/1 var(--body); text-decoration: none; white-space: nowrap; }
+.toptel:hover { text-decoration: underline; }
+.dock { display: none; }
 footer { padding-block: 28px; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 @media (max-width: 820px) {
   .hero, .head, .split, .band .grid { grid-template-columns: minmax(0, 1fr); }
   .sched td:first-child { width: 42%; }
-  nav { display: none; }
+  nav, .toptel { display: none; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .dock { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--bg); border-top: 1px solid var(--rule); }
+  .dock.off { visibility: hidden; }
+  .dock a { font: 600 17px/1 var(--body); text-align: center; text-decoration: none; padding: 16px 8px; border-radius: 3px; border: 1px solid var(--fg); }
+  .dock a.main { background: var(--green); color: var(--green-ink); border-color: var(--green); }
   .brand img { height: 54px; }
-  .wall { columns: 2 150px; column-gap: 10px; }
-  .shot { margin-bottom: 10px; }
+  .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 10px; }
 }
-@media (prefers-reduced-motion: reduce) { .shot img { transition: none; } }
+@media (max-width: 560px) {
+  .sched thead { display: none; }
+  .sched, .sched tbody, .sched tr, .sched td { display: block; }
+  .sched tr { border-bottom: 1px solid var(--rule); padding-block: 16px; }
+  .sched td, .sched td:first-child { border: 0; padding: 0; width: auto; }
+  .sched td:last-child { margin-top: 6px; }
+}
 @media (prefers-reduced-motion: no-preference) { .btn { transition: filter .15s ease; } }
 </style>
 
@@ -155,6 +191,7 @@ footer { padding-block: 28px; color: var(--muted); font-size: 14px; display: fle
         <a href="#contact" data-en="Contact" data-es="Contacto">Contact</a>
         <a href="https://www.instagram.com/wa.kern.services/" target="_blank" rel="noopener">Instagram</a>
       </nav>
+      <a class="toptel" href="tel:+16614042698">(661) 404-2698</a>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" id="b-en" aria-pressed="true">EN</button>
         <button type="button" id="b-es" aria-pressed="false">ES</button>
@@ -175,7 +212,7 @@ footer { padding-block: 28px; color: var(--muted); font-size: 14px; display: fle
       </div>
     </div>
     <figure class="crew">
-      <img src="img/mowing-curve.jpg" width="1050" height="1400" alt="A WA Lawn Care crew member mowing a front lawn along a curved edge">
+      <img src="img/web/mowing-curve.jpg" fetchpriority="high" width="900" height="1200" alt="A WA Lawn Care crew member mowing a front lawn along a curved edge">
       <figcaption><span data-en="Bakersfield, California" data-es="Bakersfield, California">Bakersfield, California</span><span data-en="On the job" data-es="En el trabajo">On the job</span></figcaption>
     </figure>
   </div>
@@ -207,6 +244,28 @@ footer { padding-block: 28px; color: var(--muted); font-size: 14px; display: fle
     </div>
   </section>
 
+  <section id="work">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="eyebrow" data-en="Our work" data-es="Nuestro trabajo">Our work</span>
+          <h2 data-en="Yards we look after in Bakersfield" data-es="Jardines que cuidamos en Bakersfield">Yards we look after in Bakersfield</h2>
+        </div>
+        <p data-en="Front lawns, backyards and the irrigation behind them. Tap a photo to see it larger." data-es="Jardines al frente, patios traseros y el riego que los mantiene. Toca una foto para verla más grande.">Front lawns, backyards and the irrigation behind them. Tap a photo to see it larger.</p>
+      </div>
+      <div class="wall" id="wall">
+        <button class="shot" type="button" data-full="img/house-sign.jpg"><img loading="lazy" src="img/web/house-sign.jpg" width="700" height="933" alt="Front lawn of a stone and stucco house with a WA Lawn Care yard sign"><span class=cap data-en="Front lawn care" data-es="Cuidado del jardín">Front lawn care</span></button>
+        <button class="shot" type="button" data-full="img/lawn-bed.jpg"><img loading="lazy" src="img/web/lawn-bed.jpg" width="700" height="933" alt="Curved lawn bordered by mulch beds and flowering shrubs"><span class=cap data-en="Lawn and planting beds" data-es="Césped y camas de plantas">Lawn and planting beds</span></button>
+        <button class="shot" type="button" data-full="img/backyard-stripes.jpg"><img loading="lazy" src="img/web/backyard-stripes.jpg" width="700" height="525" alt="Backyard lawn with mowing stripes beside a wood fence"><span class=cap data-en="Backyard mowing" data-es="Corte de patio trasero">Backyard mowing</span></button>
+        <button class="shot" type="button" data-full="img/lawn-sidewalk.jpg"><img loading="lazy" src="img/web/lawn-sidewalk.jpg" width="700" height="933" alt="Front lawn with clean edges along a sidewalk and a shade tree"><span class=cap data-en="Clean sidewalk edges" data-es="Bordes limpios">Clean sidewalk edges</span></button>
+        <button class="shot" type="button" data-full="img/mowing-palms.jpg"><img loading="lazy" src="img/web/mowing-palms.jpg" width="700" height="933" alt="Crew member mowing a lawn under palm trees"><span class=cap data-en="Recurring mowing" data-es="Corte recurrente">Recurring mowing</span></button>
+        <button class="shot" type="button" data-full="img/treatment-spray.jpg"><img loading="lazy" src="img/web/treatment-spray.jpg" width="700" height="933" alt="Crew member spraying a lawn treatment"><span class=cap data-en="Lawn treatment" data-es="Tratamiento del césped">Lawn treatment</span></button>
+        <button class="shot" type="button" data-full="img/sprinkler-repair.jpg"><img loading="lazy" src="img/web/sprinkler-repair.jpg" width="700" height="933" alt="Crew member repairing a sprinkler line at the edge of a walk"><span class=cap data-en="Sprinkler line repair" data-es="Reparación de riego">Sprinkler line repair</span></button>
+        <button class="shot" type="button" data-full="img/valve-box.jpg"><img loading="lazy" src="img/web/valve-box.jpg" width="700" height="933" alt="Irrigation valve box opened for service"><span class=cap data-en="Irrigation valves" data-es="Válvulas de riego">Irrigation valves</span></button>
+      </div>
+    </div>
+  </section>
+
   <section id="irrigation">
     <div class="wrap split">
       <div>
@@ -226,32 +285,14 @@ footer { padding-block: 28px; color: var(--muted); font-size: 14px; display: fle
     </div>
   </section>
 
-  <section id="work">
+  <section id="how">
     <div class="wrap">
-      <div class="head">
-        <div>
-          <span class="eyebrow" data-en="Our work" data-es="Nuestro trabajo">Our work</span>
-          <h2 data-en="Yards we look after in Bakersfield" data-es="Jardines que cuidamos en Bakersfield">Yards we look after in Bakersfield</h2>
-        </div>
-        <p data-en="Front lawns, backyards and the irrigation behind them. Tap a photo to see it larger." data-es="Jardines al frente, patios traseros y el riego que los mantiene. Toca una foto para verla más grande.">Front lawns, backyards and the irrigation behind them. Tap a photo to see it larger.</p>
-      </div>
-      <div class="wall" id="wall">
-        <button class="shot" type="button"><img loading="lazy" src="img/lawn-sidewalk.jpg" width="1050" height="1400" alt="Front lawn with clean edges along a sidewalk and a shade tree"></button>
-        <button class="shot" type="button"><img loading="lazy" src="img/backyard-stripes.jpg" width="1400" height="1050" alt="Backyard lawn with mowing stripes beside a wood fence"></button>
-        <button class="shot" type="button"><img loading="lazy" src="img/house-sign.jpg" width="1050" height="1400" alt="Front lawn of a stone and stucco house with a WA Lawn Care yard sign"></button>
-        <button class="shot" type="button"><img loading="lazy" src="img/front-lawn-curb.jpg" width="1179" height="884" alt="Front lawn trimmed along a curved curb in front of a two-car garage"></button>
-        <button class="shot" type="button"><img loading="lazy" src="img/lawn-bed.jpg" width="1050" height="1400" alt="Curved lawn bordered by mulch beds and flowering shrubs"></button>
-        <button class="shot" type="button"><img loading="lazy" src="img/mowing-palms.jpg" width="1050" height="1400" alt="Crew member mowing a lawn under palm trees"></button>
-        <button class="shot" type="button"><img loading="lazy" src="img/backyard-patio.jpg" width="1050" height="1400" alt="Backyard lawn next to a covered patio"></button>
-        <button class="shot" type="button"><img loading="lazy" src="img/treatment-spray.jpg" width="1050" height="1400" alt="Crew member spraying a lawn treatment"></button>
-        <button class="shot" type="button"><img loading="lazy" src="img/front-palms.jpg" width="1400" height="1050" alt="Front lawn with palm trees and sprinklers running"></button>
-        <button class="shot" type="button"><img loading="lazy" src="img/blower-cleanup.jpg" width="1050" height="1400" alt="Crew member leaf blowing a front yard"></button>
-        <button class="shot" type="button"><img loading="lazy" src="img/driveway-edges.jpg" width="900" height="1200" alt="Lawn edged cleanly along a driveway"></button>
-        <button class="shot" type="button"><img loading="lazy" src="img/yard-sign-brick.jpg" width="841" height="1400" alt="WA Lawn Care yard sign on a lawn in front of a brick house"></button>
-        <button class="shot" type="button"><img loading="lazy" src="img/sprinkler-repair.jpg" width="1050" height="1400" alt="Crew member repairing a sprinkler line at the edge of a walk"></button>
-        <button class="shot" type="button"><img loading="lazy" src="img/valve-box.jpg" width="1050" height="1400" alt="Irrigation valve box opened for service"></button>
-        <button class="shot" type="button"><img loading="lazy" src="img/controller.jpg" width="1400" height="1050" alt="Outdoor sprinkler controller on a wall"></button>
-      </div>
+      <h2 data-en="How it works" data-es="Cómo trabajamos">How it works</h2>
+      <ol class="steps">
+        <li><h3 data-en="Text or call us" data-es="Escríbenos o llámanos">Text or call us</h3><p data-en="Give us the address and what the yard needs. A photo helps." data-es="Danos la dirección y dinos qué necesita el jardín. Una foto ayuda.">Give us the address and what the yard needs. A photo helps.</p></li>
+        <li><h3 data-en="Get your estimate" data-es="Recibe tu presupuesto">Get your estimate</h3><p data-en="We tell you what the job takes and what it costs before we start." data-es="Te decimos qué lleva el trabajo y cuánto cuesta antes de empezar.">We tell you what the job takes and what it costs before we start.</p></li>
+        <li><h3 data-en="We do the work" data-es="Hacemos el trabajo">We do the work</h3><p data-en="One visit to fix the yard, or a recurring plan to keep it that way." data-es="Una visita para arreglar el jardín, o un plan recurrente para mantenerlo así.">One visit to fix the yard, or a recurring plan to keep it that way.</p></li>
+      </ol>
     </div>
   </section>
 
@@ -261,35 +302,31 @@ footer { padding-block: 28px; color: var(--muted); font-size: 14px; display: fle
         <span class="eyebrow" data-en="Contact" data-es="Contacto">Contact</span>
         <h2 style="margin-top:14px" data-en="Ask for an estimate today." data-es="Pide tu presupuesto hoy.">Ask for an estimate today.</h2>
         <p data-en="Call or text the number and tell us about your yard." data-es="Llama o escribe al número y cuéntanos de tu jardín.">Call or text the number and tell us about your yard.</p>
-      </div>
-      <div class="card">
-        <div>
-          <span class="k" data-en="Phone" data-es="Teléfono">Phone</span>
-          <div class="phone" id="phone">(661) 404-2698</div>
-        </div>
-        <div>
-          <span class="k" data-en="Based in" data-es="Ubicación">Based in</span>
-          <div class="where">Bakersfield, CA</div>
-        </div>
-        <div>
-          <span class="k" data-en="License" data-es="Licencia">License</span>
-          <div class="lic">Lic. #157881</div>
-        </div>
-        <div>
-          <span class="k">Instagram</span>
-          <div class="where"><a href="https://www.instagram.com/wa.kern.services/" target="_blank" rel="noopener">@wa.kern.services</a></div>
-        </div>
+        <div class="phone" id="phone">(661) 404-2698</div>
         <div class="row">
           <a class="btn" href="tel:+16614042698" data-en="Call now" data-es="Llamar ahora">Call now</a>
           <button class="btn ghost" type="button" id="copy" data-en="Copy number" data-es="Copiar número">Copy number</button>
         </div>
         <p id="copied" class="sr" aria-live="polite"></p>
+        <p class="facts">Bakersfield, CA<br>Lic. #157881<br><a href="https://www.instagram.com/wa.kern.services/" target="_blank" rel="noopener">@wa.kern.services</a></p>
       </div>
+      <form class="card" id="est">
+        <h3 data-en="Write your message here" data-es="Escribe tu mensaje aquí">Write your message here</h3>
+        <label><span data-en="Name" data-es="Nombre">Name</span><input id="f-name" autocomplete="name" required></label>
+        <label><span data-en="Address of the yard" data-es="Dirección del jardín">Address of the yard</span><input id="f-addr" autocomplete="street-address" required></label>
+        <label><span data-en="Service" data-es="Servicio">Service</span><select id="f-svc"><option data-en="General landscape maintenance" data-es="Mantenimiento general de jardines">General landscape maintenance</option><option data-en="Weed control" data-es="Control de maleza">Weed control</option><option data-en="Sprinkler installation" data-es="Instalación de sprinklers">Sprinkler installation</option><option data-en="Irrigation system repair" data-es="Reparación de sistemas de riego">Irrigation system repair</option><option data-en="Valve replacement" data-es="Cambio de válvulas">Valve replacement</option><option data-en="Something else" data-es="Otra cosa">Something else</option></select></label>
+        <label><span data-en="What does the yard need? (optional)" data-es="¿Qué necesita el jardín? (opcional)">What does the yard need? (optional)</span><textarea id="f-msg" rows="3"></textarea></label>
+        <button class="btn" type="submit" data-en="Send as a text" data-es="Enviar por mensaje de texto">Send as a text</button>
+        <p class="hint" data-en="This opens your messages app with everything filled in. You can add a photo before sending." data-es="Se abre tu app de mensajes con todo escrito. Puedes agregar una foto antes de enviar.">This opens your messages app with everything filled in. You can add a photo before sending.</p>
+        <p id="sent" class="hint" role="status"></p>
+      </form>
     </div>
   </section>
 </main>
 
-<div class="wrap">
+<div class="dock" id="dock"><a href="tel:+16614042698"  data-en="Call" data-es="Llamar">Call</a><a href="sms:+16614042698" class="main"  data-en="Text us" data-es="Mensaje">Text us</a></div>
+
+<div class="wrap foot">
   <footer>
     <span>© WA Lawn Care · Bakersfield, CA</span>
     <span>Lic. #157881</span>
@@ -344,13 +381,33 @@ footer { padding-block: 28px; color: var(--muted); font-size: 14px; display: fle
     try { navigator.clipboard.writeText(num).then(done, fallback); } catch (e) { fallback(); }
   });
 
+  /* estimate form: opens the visitor's messages app; nothing is stored or sent to a server */
+  document.getElementById("est").addEventListener("submit", function (e) {
+    e.preventDefault();
+    function v(id) { return document.getElementById(id).value.trim(); }
+    var es = current === "es", L = es ? ["Hola, quiero un presupuesto.", "Nombre: ", "Dirección: ", "Servicio: "] : ["Hi, I'd like an estimate.", "Name: ", "Address: ", "Service: "];
+    var sel = document.getElementById("f-svc");
+    var lines = [L[0], L[1] + v("f-name"), L[2] + v("f-addr"), L[3] + sel.options[sel.selectedIndex].text];
+    if (v("f-msg")) lines.push(v("f-msg"));
+    var text = lines.join("\n"), out = document.getElementById("sent");
+    if (window.matchMedia("(pointer: coarse)").matches) { window.location.href = "sms:+16614042698?&body=" + encodeURIComponent(text); return; }
+    function ok() { out.textContent = es ? "Mensaje copiado. Pégalo en un mensaje de texto al (661) 404-2698." : "Message copied. Paste it in a text to (661) 404-2698."; }
+    function no() { out.textContent = es ? "Desde una computadora, llama o escribe al (661) 404-2698." : "From a computer, please call or text (661) 404-2698."; }
+    try { navigator.clipboard.writeText(text).then(ok, no); } catch (err) { no(); }
+  });
+
+  /* phone bar: hidden while the contact section is on screen */
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (en) {
+    document.getElementById("dock").classList.toggle("off", en[0].isIntersecting);
+  }).observe(document.getElementById("contact"));
+
   /* photo viewer */
   var lb = document.getElementById("lb"), lbImg = document.getElementById("lb-img");
   document.getElementById("wall").addEventListener("click", function (e) {
     var img = e.target.closest ? e.target.closest(".shot") : null;
     if (!img) return;
     var pic = img.querySelector("img");
-    lbImg.src = pic.src; lbImg.alt = pic.alt;
+    lbImg.src = img.getAttribute("data-full") || pic.src; lbImg.alt = pic.alt;
     if (lb.showModal) { try { lb.showModal(); } catch (err) { lb.setAttribute("open", ""); } }
     else lb.setAttribute("open", "");
   });
