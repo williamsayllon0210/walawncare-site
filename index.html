@@ -8,7 +8,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"WA Lawn Care","url":"https://walawncare.com/","telephone":"+1-661-404-2698","address":{"@type":"PostalAddress","addressLocality":"Bakersfield","addressRegion":"CA","addressCountry":"US"},"areaServed":"Bakersfield, CA","sameAs":["https://www.instagram.com/wa.kern.services/"]}</script>
 </head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&display=swap">
 <style>
 /* Layout: investor-relations feel. Slim top bar with the real logo, split hero (headline + crew photo), services as a ruled schedule, irrigation video block, photo wall, contact band. */
 :root {
@@ -67,7 +67,7 @@ nav { display: flex; gap: 22px; font-size: 15px; font-weight: 500; }
 nav a { text-decoration: none; color: var(--muted); }
 nav a:hover { color: var(--fg); }
 .lang { display: inline-flex; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
-.lang button { font: 500 12px/1 var(--mono); letter-spacing: 0.08em; padding: 9px 11px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+.lang button { font: 500 12px/1 var(--mono); letter-spacing: 0.08em; min-width: 44px; min-height: 44px; padding: 0 11px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
 .lang button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
 
 /* hero */
@@ -84,6 +84,22 @@ nav a:hover { color: var(--fg); }
   position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 18px; font: 500 12px/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase;
   background: var(--band); color: var(--band-fg); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
 }
+
+.trust { list-style: none; margin: 30px 0 0; padding: 18px 0 0; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.trust li { display: flex; align-items: center; gap: 8px; font: 600 16px/1.25 var(--body); }
+.trust svg { flex: none; color: var(--green); }
+
+/* questions */
+.faq { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 24px 48px; }
+.faq h2 { font-size: clamp(26px, 3.4vw, 36px); }
+.faq details { border-top: 1px solid var(--rule); }
+.faq details:last-child { border-bottom: 1px solid var(--rule); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 60px; padding-block: 14px; font: 600 18px/1.35 var(--body); cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font: 500 26px/1 var(--body); color: var(--green); }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { color: var(--muted); max-width: 56ch; padding-bottom: 18px; }
+.ig { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* sections */
 section { padding-block: clamp(40px, 6vw, 72px); border-top: 1px solid var(--rule); }
@@ -153,22 +169,45 @@ dialog button { position: absolute; top: 10px; right: 10px; font: 600 14px/1 var
 .card .btn[type="submit"] { background: #86d05a; color: #0a1a06; justify-content: center; }
 .band .hint { margin: 0; font-size: 14px; }
 .band .hint:empty { display: none; }
-.toptel { font: 600 16px/1 var(--body); text-decoration: none; white-space: nowrap; }
-.toptel:hover { text-decoration: underline; }
+.toptel { display: flex; flex-direction: column; justify-content: center; min-height: 44px; text-decoration: none; white-space: nowrap; }
+.toptel b { font: 700 24px/1.05 var(--body); letter-spacing: -0.01em; }
+.toptel small { font: 400 13px/1.3 var(--body); color: var(--muted); }
+.toptel:hover b { color: var(--green); }
 .dock { display: none; }
 footer { padding-block: 28px; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 @media (max-width: 820px) {
-  .hero, .head, .split, .band .grid { grid-template-columns: minmax(0, 1fr); }
+  .hero, .head, .split, .faq, .band .grid { grid-template-columns: minmax(0, 1fr); }
   .sched td:first-child { width: 42%; }
-  nav, .toptel { display: none; }
+  nav { display: none; }
+  .bar { flex-wrap: nowrap; gap: 10px; padding-block: 8px; }
+  .tools { gap: 12px; }
+  .toptel { text-align: right; }
+  .toptel b { font-size: 20px; }
+  .toptel small { font-size: 12px; }
+  /* En celular la foto es el fondo de la portada y el texto va debajo de la persona */
+  header { border-bottom: 0; }
+  .hero { position: relative; isolation: isolate; align-content: end; min-height: 590px; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 0 max(16px, env(safe-area-inset-left, 0px)) 22px; color: #f4f8f2; }
+  .hero .crew { position: absolute; inset: 0; z-index: -1; border-radius: 0; }
+  .hero .crew img { height: 100%; aspect-ratio: auto; object-position: 50% 0; }
+  .hero .crew::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #0b120c 18%, rgba(11, 18, 12, 0.86) 45%, rgba(11, 18, 12, 0) 72%); }
+  .hero .crew figcaption, .hero .more, .hero .btn.ghost { display: none; }
+  .hero .eyebrow { display: inline-block; padding: 6px 9px; border-radius: 3px; background: rgba(11, 18, 12, 0.78); color: #f4f8f2; letter-spacing: 0.08em; }
+  .hero h1 { font-size: clamp(33px, 9.4vw, 52px); margin-block: 10px; }
+  .hero h1:lang(es) { font-size: clamp(30px, 8.4vw, 50px); }
+  .hero p.lead { font-size: 18px; line-height: 1.45; color: #e3ebe0; }
+  .hero .cta-row { margin-top: 18px; }
+  .hero .cta-row .btn { background: #6dbf3d; color: #0a1a06; min-height: 50px; }
+  .trust { margin-top: 18px; padding-top: 14px; border-top-color: rgba(255, 255, 255, 0.3); display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 8px; }
+  .trust li { gap: 6px; font-size: 14px; }
+  .trust svg { color: #a5e57d; width: 20px; }
   .steps { grid-template-columns: minmax(0, 1fr); }
   .dock { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--bg); border-top: 1px solid var(--rule); }
   .dock.off { visibility: hidden; }
   .dock a { font: 600 17px/1 var(--body); text-align: center; text-decoration: none; padding: 16px 8px; border-radius: 3px; border: 1px solid var(--fg); }
   .dock a.main { background: var(--green); color: var(--green-ink); border-color: var(--green); }
-  .brand img { height: 54px; }
+  .brand img { height: 50px; }
   .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 10px; }
 }
 @media (max-width: 560px) {
@@ -183,7 +222,7 @@ footer { padding-block: 28px; color: var(--muted); font-size: 14px; display: fle
 
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="WA Lawn Care"><img class="logo-l" src="img/logo.png" width="700" height="480" alt="WA Lawn Care logo"><img class="logo-d" src="img/logo-dark.png" width="700" height="480" alt="" aria-hidden="true"></a>
+    <a class="brand" href="#top" aria-label="WA Lawn Care"><img class="logo-l" src="img/logo-240.webp" width="240" height="165" alt="WA Lawn Care logo"><img class="logo-d" src="img/logo-dark-240.webp" width="240" height="165" alt="" aria-hidden="true"></a>
     <div class="tools">
       <nav aria-label="Main">
         <a href="#services" data-en="Services" data-es="Servicios">Services</a>
@@ -191,7 +230,7 @@ footer { padding-block: 28px; color: var(--muted); font-size: 14px; display: fle
         <a href="#contact" data-en="Contact" data-es="Contacto">Contact</a>
         <a href="https://www.instagram.com/wa.kern.services/" target="_blank" rel="noopener">Instagram</a>
       </nav>
-      <a class="toptel" href="tel:+16614042698">(661) 404-2698</a>
+      <a class="toptel" href="tel:+16614042698"><b>(661) 404-2698</b><small data-en="Call for fast service" data-es="Llama para atención rápida">Call for fast service</small></a>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" id="b-en" aria-pressed="true">EN</button>
         <button type="button" id="b-es" aria-pressed="false">ES</button>
@@ -205,14 +244,19 @@ footer { padding-block: 28px; color: var(--muted); font-size: 14px; display: fle
     <div>
       <span class="eyebrow" data-en="Bakersfield, CA · Lic. #157881" data-es="Bakersfield, CA · Lic. #157881">Bakersfield, CA · Lic. #157881</span>
       <h1 data-en="Neglected yards, made presentable again." data-es="Jardines descuidados, presentables otra vez.">Neglected yards, made presentable again.</h1>
-      <p class="lead" data-en="We specialize in bringing rough-looking yards back into shape. Landscape maintenance, weed control, sprinkler installation and irrigation repair for Bakersfield homes." data-es="Nuestra especialidad es recuperar jardines que se ven mal. Mantenimiento de jardines, control de maleza, instalación de sprinklers y reparación de riego para casas en Bakersfield.">We specialize in bringing rough-looking yards back into shape. Landscape maintenance, weed control, sprinkler installation and irrigation repair for Bakersfield homes.</p>
+      <p class="lead"><span data-en="We specialize in bringing rough-looking yards back into shape." data-es="Nuestra especialidad es recuperar jardines que se ven mal.">We specialize in bringing rough-looking yards back into shape.</span> <span class="more" data-en="Landscape maintenance, weed control, sprinkler installation and irrigation repair for Bakersfield homes." data-es="Mantenimiento de jardines, control de maleza, instalación de sprinklers y reparación de riego para casas en Bakersfield.">Landscape maintenance, weed control, sprinkler installation and irrigation repair for Bakersfield homes.</span></p>
       <div class="cta-row">
         <a class="btn" href="#contact" data-en="Request an estimate" data-es="Pedir un presupuesto">Request an estimate</a>
         <a class="btn ghost" href="#work" data-en="See our work" data-es="Ver nuestro trabajo">See our work</a>
       </div>
+      <ul class="trust">
+          <li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span data-en="Price before we start" data-es="Precio antes de empezar">Price before we start</span></li>
+          <li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span data-en="One visit or a plan" data-es="Una visita o un plan">One visit or a plan</span></li>
+          <li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span data-en="English and Spanish" data-es="Inglés y español">English and Spanish</span></li>
+      </ul>
     </div>
     <figure class="crew">
-      <img src="img/web/mowing-curve.jpg" fetchpriority="high" width="900" height="1200" alt="A WA Lawn Care crew member mowing a front lawn along a curved edge">
+      <img src="img/web/hero-828.webp" srcset="img/web/hero-640.webp 640w, img/web/hero-828.webp 828w" sizes="(max-width: 820px) 120vw, 480px" fetchpriority="high" width="828" height="1104" alt="A WA Lawn Care crew member mowing a front lawn along a curved edge">
       <figcaption><span data-en="Bakersfield, California" data-es="Bakersfield, California">Bakersfield, California</span><span data-en="On the job" data-es="En el trabajo">On the job</span></figcaption>
     </figure>
   </div>
@@ -254,14 +298,14 @@ footer { padding-block: 28px; color: var(--muted); font-size: 14px; display: fle
         <p data-en="Front lawns, backyards and the irrigation behind them. Tap a photo to see it larger." data-es="Jardines al frente, patios traseros y el riego que los mantiene. Toca una foto para verla más grande.">Front lawns, backyards and the irrigation behind them. Tap a photo to see it larger.</p>
       </div>
       <div class="wall" id="wall">
-        <button class="shot" type="button" data-full="img/house-sign.jpg"><img loading="lazy" src="img/web/house-sign.jpg" width="700" height="933" alt="Front lawn of a stone and stucco house with a WA Lawn Care yard sign"><span class=cap data-en="Front lawn care" data-es="Cuidado del jardín">Front lawn care</span></button>
-        <button class="shot" type="button" data-full="img/lawn-bed.jpg"><img loading="lazy" src="img/web/lawn-bed.jpg" width="700" height="933" alt="Curved lawn bordered by mulch beds and flowering shrubs"><span class=cap data-en="Lawn and planting beds" data-es="Césped y camas de plantas">Lawn and planting beds</span></button>
-        <button class="shot" type="button" data-full="img/backyard-stripes.jpg"><img loading="lazy" src="img/web/backyard-stripes.jpg" width="700" height="525" alt="Backyard lawn with mowing stripes beside a wood fence"><span class=cap data-en="Backyard mowing" data-es="Corte de patio trasero">Backyard mowing</span></button>
-        <button class="shot" type="button" data-full="img/lawn-sidewalk.jpg"><img loading="lazy" src="img/web/lawn-sidewalk.jpg" width="700" height="933" alt="Front lawn with clean edges along a sidewalk and a shade tree"><span class=cap data-en="Clean sidewalk edges" data-es="Bordes limpios">Clean sidewalk edges</span></button>
-        <button class="shot" type="button" data-full="img/mowing-palms.jpg"><img loading="lazy" src="img/web/mowing-palms.jpg" width="700" height="933" alt="Crew member mowing a lawn under palm trees"><span class=cap data-en="Recurring mowing" data-es="Corte recurrente">Recurring mowing</span></button>
-        <button class="shot" type="button" data-full="img/treatment-spray.jpg"><img loading="lazy" src="img/web/treatment-spray.jpg" width="700" height="933" alt="Crew member spraying a lawn treatment"><span class=cap data-en="Lawn treatment" data-es="Tratamiento del césped">Lawn treatment</span></button>
-        <button class="shot" type="button" data-full="img/sprinkler-repair.jpg"><img loading="lazy" src="img/web/sprinkler-repair.jpg" width="700" height="933" alt="Crew member repairing a sprinkler line at the edge of a walk"><span class=cap data-en="Sprinkler line repair" data-es="Reparación de riego">Sprinkler line repair</span></button>
-        <button class="shot" type="button" data-full="img/valve-box.jpg"><img loading="lazy" src="img/web/valve-box.jpg" width="700" height="933" alt="Irrigation valve box opened for service"><span class=cap data-en="Irrigation valves" data-es="Válvulas de riego">Irrigation valves</span></button>
+        <button class="shot" type="button" data-full="img/house-sign.jpg"><img loading="lazy" src="img/web/house-sign-540.webp" srcset="img/web/house-sign-360.webp 360w, img/web/house-sign-540.webp 540w, img/web/house-sign-720.webp 720w" sizes="(max-width: 820px) 46vw, 260px" width="720" height="900" alt="Front lawn of a stone and stucco house with a WA Lawn Care yard sign"><span class=cap data-en="Front lawn care" data-es="Cuidado del jardín">Front lawn care</span></button>
+        <button class="shot" type="button" data-full="img/lawn-bed.jpg"><img loading="lazy" src="img/web/lawn-bed-540.webp" srcset="img/web/lawn-bed-360.webp 360w, img/web/lawn-bed-540.webp 540w, img/web/lawn-bed-720.webp 720w" sizes="(max-width: 820px) 46vw, 260px" width="720" height="900" alt="Curved lawn bordered by mulch beds and flowering shrubs"><span class=cap data-en="Lawn and planting beds" data-es="Césped y camas de plantas">Lawn and planting beds</span></button>
+        <button class="shot" type="button" data-full="img/backyard-stripes.jpg"><img loading="lazy" src="img/web/backyard-stripes-540.webp" srcset="img/web/backyard-stripes-360.webp 360w, img/web/backyard-stripes-540.webp 540w, img/web/backyard-stripes-720.webp 720w" sizes="(max-width: 820px) 46vw, 260px" width="720" height="900" alt="Backyard lawn with mowing stripes beside a wood fence"><span class=cap data-en="Backyard mowing" data-es="Corte de patio trasero">Backyard mowing</span></button>
+        <button class="shot" type="button" data-full="img/lawn-sidewalk.jpg"><img loading="lazy" src="img/web/lawn-sidewalk-540.webp" srcset="img/web/lawn-sidewalk-360.webp 360w, img/web/lawn-sidewalk-540.webp 540w, img/web/lawn-sidewalk-720.webp 720w" sizes="(max-width: 820px) 46vw, 260px" width="720" height="900" alt="Front lawn with clean edges along a sidewalk and a shade tree"><span class=cap data-en="Clean sidewalk edges" data-es="Bordes limpios">Clean sidewalk edges</span></button>
+        <button class="shot" type="button" data-full="img/mowing-palms.jpg"><img loading="lazy" src="img/web/mowing-palms-540.webp" srcset="img/web/mowing-palms-360.webp 360w, img/web/mowing-palms-540.webp 540w, img/web/mowing-palms-720.webp 720w" sizes="(max-width: 820px) 46vw, 260px" width="720" height="900" alt="Crew member mowing a lawn under palm trees"><span class=cap data-en="Recurring mowing" data-es="Corte recurrente">Recurring mowing</span></button>
+        <button class="shot" type="button" data-full="img/treatment-spray.jpg"><img loading="lazy" src="img/web/treatment-spray-540.webp" srcset="img/web/treatment-spray-360.webp 360w, img/web/treatment-spray-540.webp 540w, img/web/treatment-spray-720.webp 720w" sizes="(max-width: 820px) 46vw, 260px" width="720" height="900" alt="Crew member spraying a lawn treatment"><span class=cap data-en="Lawn treatment" data-es="Tratamiento del césped">Lawn treatment</span></button>
+        <button class="shot" type="button" data-full="img/sprinkler-repair.jpg"><img loading="lazy" src="img/web/sprinkler-repair-540.webp" srcset="img/web/sprinkler-repair-360.webp 360w, img/web/sprinkler-repair-540.webp 540w, img/web/sprinkler-repair-720.webp 720w" sizes="(max-width: 820px) 46vw, 260px" width="720" height="900" alt="Crew member repairing a sprinkler line at the edge of a walk"><span class=cap data-en="Sprinkler line repair" data-es="Reparación de riego">Sprinkler line repair</span></button>
+        <button class="shot" type="button" data-full="img/valve-box.jpg"><img loading="lazy" src="img/web/valve-box-540.webp" srcset="img/web/valve-box-360.webp 360w, img/web/valve-box-540.webp 540w, img/web/valve-box-720.webp 720w" sizes="(max-width: 820px) 46vw, 260px" width="720" height="900" alt="Irrigation valve box opened for service"><span class=cap data-en="Irrigation valves" data-es="Válvulas de riego">Irrigation valves</span></button>
       </div>
     </div>
   </section>
@@ -279,7 +323,7 @@ footer { padding-block: 28px; color: var(--muted); font-size: 14px; display: fle
           <li data-en="Installations" data-es="Instalaciones">Installations</li>
         </ul>
       </div>
-      <video class="vid" controls playsinline preload="metadata" poster="video/poster.jpg" aria-label="A WA Lawn Care crew member repairing a sprinkler line at the edge of a lawn">
+      <video class="vid" controls playsinline preload="metadata" poster="video/poster.webp" aria-label="A WA Lawn Care crew member repairing a sprinkler line at the edge of a lawn">
         <source src="video/work.mp4" type="video/mp4">
       </video>
     </div>
@@ -296,6 +340,18 @@ footer { padding-block: 28px; color: var(--muted); font-size: 14px; display: fle
     </div>
   </section>
 
+  <section id="questions">
+    <div class="wrap faq">
+      <h2 data-en="Before you call" data-es="Antes de llamar">Before you call</h2>
+      <div>
+        <details><summary data-en="Will I know the price before you start?" data-es="¿Sabré el precio antes de empezar?">Will I know the price before you start?</summary><p data-en="Yes. We tell you what the job takes and what it costs before any work begins." data-es="Sí. Te decimos qué lleva el trabajo y cuánto cuesta antes de empezar.">Yes. We tell you what the job takes and what it costs before any work begins.</p></details>
+        <details><summary data-en="Do I have to sign up for a plan?" data-es="¿Tengo que contratar un plan?">Do I have to sign up for a plan?</summary><p data-en="No. You can ask for one visit to fix the yard, or a recurring plan to keep it that way." data-es="No. Puedes pedir una sola visita para arreglar el jardín, o un plan recurrente para mantenerlo así.">No. You can ask for one visit to fix the yard, or a recurring plan to keep it that way.</p></details>
+        <details><summary data-en="My yard is in really bad shape. Is that a problem?" data-es="Mi jardín está muy descuidado. ¿Es un problema?">My yard is in really bad shape. Is that a problem?</summary><p data-en="No, that is our specialty. Send us a photo so we can see where it stands." data-es="No, es nuestra especialidad. Mándanos una foto para ver cómo está.">No, that is our specialty. Send us a photo so we can see where it stands.</p></details>
+        <details><summary data-en="What should I send you?" data-es="¿Qué les tengo que mandar?">What should I send you?</summary><p data-en="The address, what the yard needs and a photo or two. A text message is enough." data-es="La dirección, qué necesita el jardín y una o dos fotos. Con un mensaje de texto basta.">The address, what the yard needs and a photo or two. A text message is enough.</p></details>
+      </div>
+    </div>
+  </section>
+
   <section id="contact" class="band">
     <div class="wrap grid">
       <div>
@@ -308,7 +364,7 @@ footer { padding-block: 28px; color: var(--muted); font-size: 14px; display: fle
           <button class="btn ghost" type="button" id="copy" data-en="Copy number" data-es="Copiar número">Copy number</button>
         </div>
         <p id="copied" class="sr" aria-live="polite"></p>
-        <p class="facts">Bakersfield, CA<br>Lic. #157881<br><a href="https://www.instagram.com/wa.kern.services/" target="_blank" rel="noopener">@wa.kern.services</a></p>
+        <p class="facts">Bakersfield, CA<br>Lic. #157881<br><a class="ig" href="https://www.instagram.com/wa.kern.services/" target="_blank" rel="noopener">@wa.kern.services</a></p>
       </div>
       <form class="card" id="est">
         <h3 data-en="Write your message here" data-es="Escribe tu mensaje aquí">Write your message here</h3>
